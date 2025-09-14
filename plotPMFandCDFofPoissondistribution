@@ -1,0 +1,32 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import poisson
+
+# Parameters
+lam = 4   # average rate (λ)
+k = np.arange(0, 15)  # range of x values
+
+# PMF and CDF
+pmf_vals = poisson.pmf(k, lam)
+cdf_vals = poisson.cdf(k, lam)
+
+# Plot PMF
+plt.figure(figsize=(12,5))
+
+plt.subplot(1,2,1)
+plt.stem(k, pmf_vals, basefmt=" ", linefmt="b-", markerfmt="bo")
+plt.title("Poisson Distribution - PMF")
+plt.xlabel("k")
+plt.ylabel("P(X=k)")
+plt.grid(True, linestyle="--", alpha=0.6)
+
+# Plot CDF
+plt.subplot(1,2,2)
+plt.step(k, cdf_vals, where="post", label="CDF", color="green")
+plt.title("Poisson Distribution - CDF")
+plt.xlabel("k")
+plt.ylabel("P(X≤k)")
+plt.grid(True, linestyle="--", alpha=0.6)
+
+plt.tight_layout()
+plt.show()
